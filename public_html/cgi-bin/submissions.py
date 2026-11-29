@@ -1,5 +1,4 @@
-#!/home/<ut_kasutajanimi>/.venv/bin/python3
-# TODO: Enne veebilehe ülesseadmist panna õige kasutajanimi.
+#!/home/karlissuvi/.venv/bin/python3
 
 import base64
 import json

@@ -10,7 +10,7 @@ Veebilehe teemaks on kasutajakogemuse (UX) elementide õpetamine. Üks alaleht o
 
 Peamine funktsionaalsus, mille kaudu selgitame, on kontaktivorm. Hea UX lehel kontrollib JavaScript vormi välju, näitab selgeid veateateid ja saadab vormi Pythoni backendile.
 
-Kontaktivormi vastuste salvestamiseks on Pythonil ehitatud backend, millega suhtlemine käib JavaScripti kaudu. See salvestab vastused SQLite andmebaasi. Lisaks on kasutajakontod (mida saab lihtsuse huvides lisada ainult otse andmebaasi, parooli hashimine käib Argon2-ga, mida tuleb konto loomisel käsurealt kasutada), millega saab küsida vastuste JSON-it (autentimiseks Basic Auth).
+Kontaktivormi vastuste salvestamiseks on Pythonil ehitatud backend, millega suhtlemine käib JavaScripti kaudu. See salvestab vastused SQLite andmebaasi. Lisaks on kasutajakontod (mida saab lihtsuse huvides lisada ainult käsureaskriptiga `add_user.py`), millega saab küsida vastuste JSON-it (autentimiseks Basic Auth).
 
 ## Tiimiliikmed
 
@@ -51,5 +51,16 @@ public_html/
 ├── pildid/
 │   └── halb-vs-hea-vorm.svg
 └── cgi-bin/            Pythoni backend
+    ├── .htaccess       edastab Authorization päise skriptidele
+    ├── contact.py      kontaktivormi saatmise töötlemine
+    ├── submissions.py  saadetud vastuste väljastamine 
+    └── status.py       näitab, kas backend töötab
 data/                   SQLite andmebaas
+add_user.py             uue kasutaja lisamine andmebaasi
+requirements.txt        Pythoni sõltuvused
 ```
+
+## Saadetud vastuste vaatamine
+Veebilehe graafiline pool ei kuva kontaktivormi saadetud vastuseid. Neid on võimalik vaadata JSON kujul otse läbi API.
+
+Esiteks tuleb lisada andmebaasi uus kasutaja `python3 add_user.py` (see käsk käivitada virtuaalkeskkonnas). Seejärel tuleb mõne REST API kliendiga (näiteks Postman) teha GET päring lehele `/cgi-bin/submissions.py` ning eelnevalt tehtud kasutaja andmed saata kaasa *Basic Auth* meetodil.

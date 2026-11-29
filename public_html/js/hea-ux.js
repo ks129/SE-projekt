@@ -111,7 +111,12 @@ document.addEventListener("DOMContentLoaded", function () {
         // mida Pythoni CGI skript saab lihtsalt lugeda
         fetch(vorm.getAttribute("action"), {
             method: "POST",
-            body: new URLSearchParams(new FormData(vorm))
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(
+                Object.fromEntries(new FormData(vorm))
+            )
         })
             .then(function (vastus) {
                 if (!vastus.ok) {

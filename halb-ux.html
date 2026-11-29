@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset ="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <script src="halb-ux.js" defer></script>
+<title>Halb UX</title>
+</head>
+<body>
+      <header class="site-header">
+    <h1>Kasutajakogemuse (UX) põhitõed</h1>
+    <nav aria-label="Peamenüü">
+      <ul>
+        <li><a href="index.html">Pealeht</a></li>
+        <li><a href="halb-ux.html">Halb UX</a></li>
+        <li><a href="hea-ux.html">Hea UX</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main class="bad-ux">
+<div class="contact">
+      <h2>Võta meiega ühendust</h2>
+
+      <form class="bad-ux-contact-form" action="/cgi-bin/contact.py" method="POST" onsubmit="avaVeateade(); return false;">
+        <div>
+          <label for="name"></label>
+          <input type="text" id="name" name="name" placeholder="Sisesta nimi" required>
+        </div>
+        <div>
+          <label for="email"></label>
+          <input type="email" id="email" name="email" placeholder="Sisesta e-posti aadress" required>
+        </div>
+        <div>
+          <label for="subject"></label>
+          <input type="text" id="subject" name="subject" placeholder="Sisesta teema">
+        </div>
+        <div>
+          <label for="content"></label>
+          <textarea id="content" name="content" placeholder="Kirjuta sõnum" required></textarea>
+        </div>
+        
+        <div class="buttons">
+          <button class="clear" type="button">Tühjenda</button>
+          <button class="submit" type="submit">Saada</button>
+        </div>
+      </form>
+    </div>
+<div id="popup5" class="reklaam parem">
+    <button class="sulge" onclick="sulgePopup('popup5')">×</button>
+    <h1>Uudiskiri!</h1>
+    <h3>Liitu meie uudiskirjaga ja saa erilised pakkumised!</h3>
+</div>
+
+<div id="popup6" class="reklaam vasak">
+    <button class="sulge" onclick="sulgePopup('popup6')">×</button>
+    <h1>Küpsised</h1>
+    <h2>Tähelepanu! See leht kasutab küpsiseid.</h2>
+    <p>Seda lehte kasutades nõustute küpsiste kasutamisega.</p>
+</div>
+</main>
+</body>
+</html>

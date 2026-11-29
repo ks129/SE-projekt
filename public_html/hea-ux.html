@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UX põhitõed - hea kasutajakogemuse näide</title>
-  <link rel="stylesheet" href="style.css">
+  <title>UX põhitõed – hea kasutajakogemuse näide</title>
+  <link rel="stylesheet" href="css/uldine.css">
+  <link rel="stylesheet" href="css/hea-ux.css">
+  <script src="js/hea-ux.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -13,40 +15,66 @@
       <ul>
         <li><a href="index.html">Pealeht</a></li>
         <li><a href="halb-ux.html">Halb UX</a></li>
-        <li><a href="hea-ux.html">Hea UX</a></li>
+        <li><a href="hea-ux.html" aria-current="page">Hea UX</a></li>
       </ul>
     </nav>
   </header>
 
   <main class="good-ux">
-    <div class="contact">
-      <h2>Võta meiega ühendust</h2>
-      <!-- TODO: Lisa mingisugune pilt -->
+    <section>
+      <h2>Hea kasutajakogemuse näide</h2>
+      <p>
+        Siin on sama kontaktivorm, mis <a href="halb-ux.html">halva UX-i lehel</a>,
+        aga tehtud nii, et kasutaja saaks sellega kiiresti ja muretult hakkama.
+        Proovi vormi täita – ka valesti!
+      </p>
+      <ul class="pohimotted">
+        <li><strong>Selged sildid:</strong> iga välja kohal on kirjas, mida sinna kirjutada.</li>
+        <li><strong>Kohustuslikud väljad</strong> on märgitud tärniga (*).</li>
+        <li><strong>Arusaadavad veateated</strong> ilmuvad kohe vigase välja alla ja ütlevad, kuidas viga parandada.</li>
+        <li><strong>Keelatud nupp on eristatav:</strong> „Saada“ on hall ja selle all on kirjas, miks seda veel vajutada ei saa.</li>
+        <li><strong>Loogiline nuppude paigutus:</strong> saatmisnupp on vormi all ja eristub selgelt tühjendamise nupust.</li>
+        <li><strong>Tühjendamine küsib kinnitust,</strong> et kogemata ei kaoks kogu kirjutatud tekst.</li>
+        <li><strong>Tagasiside saatmisel:</strong> näed, kas sõnum jõudis kohale või mis läks valesti.</li>
+      </ul>
+    </section>
 
-      <form action="/cgi-bin/contact.py" method="POST">
-        <div>
-          <label for="name">Nimi</label>
-          <input type="text" id="name" name="name" required>
+    <section class="contact">
+      <h2>Võta meiega ühendust</h2>
+
+      <form id="hea-vorm" action="cgi-bin/contact.py" method="post" novalidate>
+        <div class="vali">
+          <label for="name">Nimi <span class="kohustuslik" aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-viga">
+          <p class="viga" id="name-viga" aria-live="polite"></p>
         </div>
-        <div>
-          <label for="email">E-maili aadress</label>
-          <input type="email" id="email" name="email" required>
+        <div class="vali">
+          <label for="email">E-maili aadress <span class="kohustuslik" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-viga">
+          <p class="viga" id="email-viga" aria-live="polite"></p>
         </div>
-        <div>
+        <div class="vali">
           <label for="subject">Teema</label>
           <input type="text" id="subject" name="subject">
         </div>
-        <div>
-          <label for="content">Sisu</label>
-          <textarea id="content" name="content" required></textarea>
+        <div class="vali">
+          <label for="content">Sõnum <span class="kohustuslik" aria-hidden="true">*</span></label>
+          <textarea id="content" name="content" required aria-describedby="content-viga"></textarea>
+          <p class="viga" id="content-viga" aria-live="polite"></p>
         </div>
-        
+
         <div class="buttons">
-          <button class="clear" type="button">Tühjenda</button>
-          <button class="submit" type="submit">Saada</button>
+          <button class="clear" id="tuhjenda-nupp" type="button">Tühjenda</button>
+          <button class="submit" id="saada-nupp" type="submit">Saada</button>
         </div>
+        <p class="vihje" id="saada-vihje" aria-live="polite"></p>
+        <p class="olek" id="saatmise-olek" role="status"></p>
       </form>
-    </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Rühm „Uudik“ · LTAT.03.002 Sissejuhatus erialasse · 2026</p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,138 @@
+/* =========================================================
+   Halva UX lehe (halb-ux.html) stiil
+   NB! Siinsed "vead" on meelega tehtud – need on näited.
+   ========================================================= */
+
+.bad-ux label,
+.bad-ux input {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* 1. Halb värvikontrast */
+.kast {
+  width: 80%;
+  padding: 1.25rem;
+  background-color: #bfbfbf;
+  color: #b5b5b5;
+  border-radius: 0.5rem;
+}
+
+/* 2. ja 6. Hüpikaknad ja reklaamid */
+.popup,
+.reklaam {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  padding: 1rem;
+  background-color: #ffffff;
+  border: 0.125rem solid #000000;
+  border-radius: 0.5rem;
+  box-shadow: 0.2rem 0.2rem 1rem gray;
+}
+
+.popup {
+  width: 30%;
+  min-width: 17.5rem;
+  max-width: 37.5rem;
+}
+
+.reklaam {
+  width: 40%;
+  min-width: 17.5rem;
+  max-width: 57.5rem;
+}
+
+/* Avatud hüpikaken (lisatakse JavaScriptiga) */
+.popup.avatud,
+.reklaam.avatud {
+  display: block;
+}
+
+.vasak {
+  top: 25%;
+  left: 20%;
+}
+
+.keskmine {
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.parem {
+  top: 20%;
+  right: 20%;
+}
+
+.sulge {
+  float: right;
+  padding: 0.1rem 0.5rem;
+  background: red;
+  color: #ffffff;
+  border-radius: 50%;
+}
+
+/* 4. Segased nupud: värvid on meelega valesti */
+.bad-ux-salvesta {
+  background-color: #c62828;
+  color: #ffffff;
+}
+
+.bad-ux-tuhista {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.bad-ux-kustuta {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+/* 5. Saatmisnupp on vormist kaugel */
+.saada {
+  display: block;
+  margin-top: 0.5rem;
+  margin-left: 70%;
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+/* 7. Keelatud nupp näeb välja täpselt nagu tavaline nupp */
+.bad-ux-keelatud,
+.bad-ux-keelatud:disabled {
+  background-color: #2e7d32;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Halb kontaktivorm: kohatäide on peaaegu nähtamatu */
+.bad-ux .contact input,
+.bad-ux .contact textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.bad-ux .contact input::placeholder,
+.bad-ux .contact textarea::placeholder {
+  color: #f5f5f5;
+  opacity: 1;
+}
+
+/* Tühjenda ja Saada on sama värvi ning Tühjenda on suurem */
+.bad-ux .contact .buttons .submit {
+  padding: 0.5rem 1rem;
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+.bad-ux .contact .buttons .clear {
+  padding: 1rem 2rem;
+  background-color: #2e7d32;
+  color: #ffffff;
+}

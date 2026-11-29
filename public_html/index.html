@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UX põhitõed – Pealeht</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/uldine.css">
+  <link rel="stylesheet" href="css/pealeht.css">
 </head>
 <body>
   <header class="site-header">
     <h1>Kasutajakogemuse (UX) põhitõed</h1>
     <nav aria-label="Peamenüü">
       <ul>
-        <li><a href="index.html">Pealeht</a></li>
+        <li><a href="index.html" aria-current="page">Pealeht</a></li>
         <li><a href="halb-ux.html">Halb UX</a></li>
         <li><a href="hea-ux.html">Hea UX</a></li>
       </ul>
@@ -29,24 +30,50 @@
       </p>
     </section>
 
-    <section>
+    <figure class="illustratsioon">
+      <img src="pildid/halb-vs-hea-vorm.svg" width="640" height="300"
+           alt="Kaks kontaktivormi kõrvuti: vasakul segaste siltide ja halvasti loetava tekstiga vorm, paremal selgete siltide, veateate ja eristatava keelatud nupuga vorm.">
+      <figcaption>Sama vorm kahel moel: vasakul halb, paremal hea kasutajakogemus.</figcaption>
+    </figure>
+
+    <section class="naide-halb">
       <h2>Halb näide</h2>
       <p>
-        <a href="halb-ux.html">Halva UX-i näites</a> on kontaktivorm tehtud nii,
-        et kasutaja ei saa aru, mida temalt oodatakse. Näiteks on saatmisnupp
-        keelatud, kuid nupp näeb välja täpselt samasugune nagu tavaline nupp.
-        Kasutaja klõpsab sellel ja midagi ei juhtu, ega ta ei tea, miks.
+        <a href="halb-ux.html">Halva UX-i lehel</a> on koos levinumad vead, mis
+        teevad lehe kasutamise raskeks:
       </p>
+      <ul>
+        <li>tekst, mida halva värvikontrasti tõttu ei saa lugeda;</li>
+        <li>hüpikaknad ja reklaamid, mis hüppavad ette kohe lehe avamisel;</li>
+        <li>väljad, mille nimed (näiteks „X1“) ei ütle midagi;</li>
+        <li>nupud, mille värvid on tähendusega vastuolus;</li>
+        <li>saatmisnupp, mis on vormist kaugel;</li>
+        <li>veateade „HTTP 400 Bad Request“, mis ei ütle, mida valesti tehti;</li>
+        <li>keelatud nupp, mis näeb välja täpselt nagu tavaline nupp – kasutaja
+          klõpsab sellel, midagi ei juhtu ja ta ei tea, miks.</li>
+      </ul>
+      <a class="edasi" href="halb-ux.html">Vaata halba näidet →</a>
     </section>
 
-    <section>
+    <section class="naide-hea">
       <h2>Hea näide</h2>
       <p>
-        <a href="hea-ux.html">Hea UX-i näites</a> on sama vorm tehtud selgeks
-        ja toetavaks. Keelatud nupp on visuaalselt eristatav, vea põhjus on
-        kirjas ning kasutaja saab vormi täitmise ajal tagasisidet.
+        <a href="hea-ux.html">Hea UX-i lehel</a> on sama kontaktivorm tehtud
+        selgeks ja toetavaks:
       </p>
+      <ul>
+        <li>igal väljal on selge silt ja kohustuslikud väljad on tärniga märgitud;</li>
+        <li>vea korral ilmub välja alla teade, mis ütleb, kuidas viga parandada;</li>
+        <li>keelatud saatmisnupp on hall ja selle all on kirjas, miks seda veel vajutada ei saa;</li>
+        <li>vormi tühjendamine küsib enne kinnitust;</li>
+        <li>pärast saatmist näeb kasutaja, kas sõnum jõudis kohale.</li>
+      </ul>
+      <a class="edasi" href="hea-ux.html">Vaata head näidet →</a>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Rühm „Uudik“ · LTAT.03.002 Sissejuhatus erialasse · 2026</p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,121 @@
+/* =========================================================
+   Hea UX lehe (hea-ux.html) stiil
+   ========================================================= */
+
+.good-ux .pohimotted li {
+  margin-bottom: 0.4rem;
+}
+
+/* Vormi väljad */
+.good-ux .contact .vali {
+  margin-bottom: 1rem;
+}
+
+.good-ux .contact label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+/* Kohustusliku välja tärn */
+.good-ux .kohustuslik {
+  color: #c62828;
+}
+
+.good-ux .contact input,
+.good-ux .contact textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid #8a94a6;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+
+.good-ux .contact textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* Vigane väli saab punase raami */
+.good-ux .contact .vigane {
+  border-color: #c62828;
+  box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.2);
+}
+
+/* Veateade välja all */
+.good-ux .viga {
+  min-height: 1.2rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #c62828;
+}
+
+/* Nupud: tühjendamine vasakul, saatmine paremal */
+.good-ux .contact .buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.good-ux .contact .buttons .clear {
+  background-color: #ffffff;
+  color: #505050;
+  border: 1px solid #505050;
+}
+
+.good-ux .contact .buttons .clear:hover {
+  background-color: #eeeeee;
+}
+
+.good-ux .contact .buttons .submit {
+  min-width: 10rem;
+  background-color: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.good-ux .contact .buttons .submit:hover {
+  background-color: var(--color-primary);
+}
+
+/* Keelatud nupp on selgelt eristatav: hall, läbipaistev ja keelava kursoriga */
+.good-ux .contact .buttons .submit:disabled {
+  background-color: #b0b7c3;
+  color: #f5f5f5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Selgitus, miks nupp on keelatud */
+.good-ux .vihje {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-align: right;
+}
+
+/* Saatmise tulemuse teade */
+.good-ux .olek {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+.good-ux .olek:empty {
+  display: none;
+}
+
+.good-ux .olek.onnestus {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+
+.good-ux .olek.ebaonnestus {
+  background-color: #ffebee;
+  color: #b71c1c;
+}

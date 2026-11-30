@@ -44,7 +44,8 @@ else:
 
     ph = PasswordHasher()
     username, password = parts
-    con = sqlite3.connect("../../data/data.db")
+    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "data.db")
+    con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
     cur = con.cursor()
     cur.execute("SELECT id, username, password_hash FROM users WHERE username = ?", (username,))

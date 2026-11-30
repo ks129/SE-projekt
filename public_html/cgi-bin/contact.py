@@ -64,7 +64,8 @@ else:
         print(json.dumps({"errors": errors}))
         sys.exit(0)
 
-    con = sqlite3.connect("../../data/data.db")
+    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "data.db")
+    con = sqlite3.connect(db_path)
     cur = con.cursor()
 
     cur.execute("""

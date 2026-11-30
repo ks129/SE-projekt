@@ -14,14 +14,13 @@
  *   - Vormi kontrollimine (Constraint Validation API):
  *     https://developer.mozilla.org/en-US/docs/Web/HTML/Constraint_validation
  *   - fetch(): https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
- *   - URLSearchParams: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
  */
 
 // Veateated iga välja jaoks (võti on välja id)
 const VEATEATED = {
     name: "Palun sisesta oma nimi.",
     email: "Palun sisesta e-maili aadress kujul nimi@näide.ee.",
-    content: "Palun kirjuta sõnum, et teaksime, millega saame aidata."
+    message: "Palun kirjuta sõnum, et teaksime, millega saame aidata."
 };
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -107,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
         olek.className = "olek";
         olek.textContent = "";
 
-        // Saadame andmed tavalise vormina (application/x-www-form-urlencoded),
+        // Saadame andmed JSON formaadis,
         // mida Pythoni CGI skript saab lihtsalt lugeda
         fetch(vorm.getAttribute("action"), {
             method: "POST",

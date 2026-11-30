@@ -8,6 +8,13 @@ import sys
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError, InvalidHashError
 
+def unauthorized():
+    print("Status: 401 Unauthorized")
+    print("Content-Type: application/json; charset=utf-8")
+    print()
+    print('{"error": "Autentimine ebaõnnestus"}')
+    sys.exit(0)
+
 method = os.environ.get("REQUEST_METHOD", "")
 
 if method != "GET":
@@ -19,28 +26,16 @@ if method != "GET":
 else:
     authorization = os.environ.get("HTTP_AUTHORIZATION", "")
     if not authorization or not authorization.startswith("Basic "):
-        print("Status: 401 Unauthorized")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"error": "Autentimine ebaõnnestus"}')
-        sys.exit(0)
+        unauthorized()
 
     try:
         raw_credentials = base64.b64decode(authorization.removeprefix("Basic ")).decode('utf-8')
     except (ValueError, UnicodeDecodeError):
-        print("Status: 401 Unauthorized")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"error": "Autentimine ebaõnnestus"}')
-        sys.exit(0)
+        unauthorized()
 
     parts = raw_credentials.split(":", 1)
     if len(parts) != 2:
-        print("Status: 401 Unauthorized")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"error": "Autentimine ebaõnnestus"}')
-        sys.exit(0)
+        unauthorized()
 
     ph = PasswordHasher()
     username, password = parts
@@ -54,20 +49,12 @@ else:
     if user is None:
         # Käivita ikkagi Argon2, et päringu pikkus ei jääks liiga lühikeseks
         ph.hash(password)
-        print("Status: 401 Unauthorized")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"error": "Autentimine ebaõnnestus"}')
-        sys.exit(0)
+        unauthorized()
 
     try:
         ph.verify(user["password_hash"], password)
     except (VerificationError, InvalidHashError):
-        print("Status: 401 Unauthorized")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"error": "Autentimine ebaõnnestus"}')
-        sys.exit(0)
+        unauthorized()
 
     # Sellest hetkest alates on garanteeritud kasutaja sisselogitus
     cur.execute("SELECT id, name, email, subject, message, created_at FROM submissions ORDER BY created_at DESC, id DESC")

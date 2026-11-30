@@ -10,6 +10,14 @@ REQUIRED_FIELDS = ["name", "email", "message"]
 FIELDS = REQUIRED_FIELDS + ["subject"]
 EMAIL_REGEX = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,14}"
 
+def bad_request(content):
+    print("Status: 400 Bad Request")
+    print("Content-Type: application/json; charset=utf-8")
+    print()
+    print(content)
+    sys.exit(0)
+
+
 method = os.environ.get("REQUEST_METHOD", "")
 
 if method != "POST":
@@ -22,28 +30,16 @@ else:
     try:
         content_length = int(os.environ.get("CONTENT_LENGTH", 0))
     except ValueError:
-        print("Status: 400 Bad Request")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"errors": {"_form": "Päringu sisu pikkus ei ole korrektne number."}}')
-        sys.exit(0)
+        bad_request('{"errors": {"_form": "Päringu sisu pikkus ei ole korrektne number."}}')
 
     try:
         raw_data = sys.stdin.buffer.read(content_length).decode("utf-8")
         data = json.loads(raw_data)
     except (json.JSONDecodeError, UnicodeDecodeError):
-        print("Status: 400 Bad Request")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"errors": {"_form": "Päringu keha peab olema JSON."}}')
-        sys.exit(0)
+        bad_request('{"errors": {"_form": "Päringu keha peab olema JSON."}}')
 
     if not isinstance(data, dict):
-        print("Status: 400 Bad Request")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print('{"errors": {"_form": "Päringu keha peab olema JSON."}}')
-        sys.exit(0)
+        bad_request('{"errors": {"_form": "Päringu keha peab olema JSON."}}')
 
     errors = {}
     for field in FIELDS:
@@ -58,11 +54,7 @@ else:
         errors["email"] = "E-posti aadress peab olema kujul nimi@domeen.ee."
     
     if errors:
-        print("Status: 400 Bad Request")
-        print("Content-Type: application/json; charset=utf-8")
-        print()
-        print(json.dumps({"errors": errors}))
-        sys.exit(0)
+        bad_request(json.dumps({"errors": errors}))
 
     db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "data.db")
     con = sqlite3.connect(db_path)

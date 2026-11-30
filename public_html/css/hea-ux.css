@@ -26,13 +26,6 @@
 
 .good-ux .contact input,
 .good-ux .contact textarea {
-  width: 100%;
-  padding: 11px 14px;
-  font: inherit;
-  font-size: 15px;
-  border: 1px solid #8a94a6;
-  border-radius: 10px;
-  background: #ffffff;
   transition: border-color 120ms, box-shadow 120ms;
 }
 
@@ -83,7 +76,7 @@
   background-color: var(--color-primary);
 }
 
-/* Keelatud nupp on selgelt eristatav: hall, läbipaistev ja keelava kursoriga */
+/* Keelatud nupp on selgelt eristatav: hall ja keelava kursoriga */
 .good-ux .contact .buttons .submit:disabled {
   background-color: #b0b7c3;
   color: #f5f5f5;

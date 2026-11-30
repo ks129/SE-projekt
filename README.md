@@ -2,7 +2,7 @@
 
 Aine LTAT.03.002 Sissejuhatus erialasse veebilehe rühmatöö.
 
-**Valmis leht:** <https://kodu.ut.ee/~KASUTAJANIMI/> <!-- TODO: pane siia õige link pärast üleslaadimist -->
+**Valmis leht:** <https://first.cs.ut.ee/~karlissuvi>
 
 ## Mida veebileht tutvustab?
 

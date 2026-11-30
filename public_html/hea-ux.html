@@ -49,7 +49,7 @@
         </div>
         <div class="vali">
           <label for="email">E-maili aadress <span class="kohustuslik" aria-hidden="true">*</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-viga">
+          <input type="email" id="email" name="email" autocomplete="email" required pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,14}" aria-describedby="email-viga">
           <p class="viga" id="email-viga" aria-live="polite"></p>
         </div>
         <div class="vali">

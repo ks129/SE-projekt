@@ -14,14 +14,20 @@
  *   - Vormi kontrollimine (Constraint Validation API):
  *     https://developer.mozilla.org/en-US/docs/Web/HTML/Constraint_validation
  *   - fetch(): https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+ *   - FormData: https://developer.mozilla.org/en-US/docs/Web/API/FormData
+ *   - Object.fromEntries: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
+ *   - JSON.stringify: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
+ *   - Response.json(): https://developer.mozilla.org/en-US/docs/Web/API/Response/json
  */
 
 // Veateated iga välja jaoks (võti on välja id)
 const VEATEATED = {
     name: "Palun sisesta oma nimi.",
-    email: "Palun sisesta e-maili aadress kujul nimi@näide.ee.",
+    email: "Palun sisesta e-maili aadress kujul nimi@domeen.ee.",
     message: "Palun kirjuta sõnum, et teaksime, millega saame aidata."
 };
+const SERVERI_VIGA = "Sõnumi saatmine ebaõnnestus serveri vea tõttu. "
+                + "Sinu tekst on alles - proovi mõne minuti pärast uuesti.";
 
 document.addEventListener("DOMContentLoaded", function () {
     const vorm = document.getElementById("hea-vorm");
@@ -52,6 +58,33 @@ document.addEventListener("DOMContentLoaded", function () {
         vihje.textContent = korras
             ? ""
             : "Saatmiseks täida kõik tärniga (*) märgitud väljad.";
+    }
+
+    // Näitab serveri tagastatud vead (kujul {"väli": "teade"}) vastava välja all.
+    // Kui ükski viga ei kuulu konkreetsele väljale, näidatakse üldist veateadet.
+    function naitaServeriVead(vead) {
+        let valjaVigu = false;
+
+        Object.keys(vead).forEach(function (nimi) {
+            const vali = vorm.elements[nimi];
+            const veaKoht = document.getElementById(nimi + "-viga");
+            if (vali && veaKoht) {
+                // Eelistame oma sõbralikumat teadet, muidu kasutame serveri oma
+                veaKoht.textContent = VEATEATED[nimi] || vead[nimi];
+                vali.classList.add("vigane");
+                vali.setAttribute("aria-invalid", "true");
+                valjaVigu = true;
+            }
+        });
+
+        olek.classList.add("ebaonnestus");
+        if (valjaVigu) {
+            olek.textContent = "Sõnumit ei saadetud. Paranda punasega märgitud väljad.";
+            // Viime kasutaja kohe esimese vigase välja juurde
+            vorm.querySelector(".vigane").focus();
+        } else {
+            olek.textContent = SERVERI_VIGA;
+        }
     }
 
     // Kui kasutaja lahkub väljalt, kontrollime seda ja näitame viga.
@@ -118,19 +151,26 @@ document.addEventListener("DOMContentLoaded", function () {
             )
         })
             .then(function (vastus) {
-                if (!vastus.ok) {
-                    throw new Error("Server vastas koodiga " + vastus.status);
+                if (vastus.ok) {
+                    olek.classList.add("onnestus");
+                    olek.textContent = "Aitäh! Sinu sõnum on saadetud. Vastame esimesel võimalusel.";
+                    vorm.reset();
+                    return;
                 }
-                olek.classList.add("onnestus");
-                olek.textContent = "Aitäh! Sinu sõnum on saadetud. Vastame esimesel võimalusel.";
-                vorm.reset();
+
+                return vastus.json()
+                    .catch(function () {
+                        return {};
+                    })
+                    .then(function (sisu) {
+                        naitaServeriVead(sisu.errors || {});
+                    });
             })
             .catch(function () {
                 // Selge veateade: mis juhtus ja mida kasutaja saab teha.
                 // Sisestatud tekst jääb alles, et seda ei peaks uuesti kirjutama.
                 olek.classList.add("ebaonnestus");
-                olek.textContent = "Sõnumi saatmine ebaõnnestus serveri vea tõttu. "
-                    + "Sinu tekst on alles – proovi mõne minuti pärast uuesti.";
+                olek.textContent = SERVERI_VIGA;
             })
             .finally(function () {
                 saadaNupp.textContent = "Saada";

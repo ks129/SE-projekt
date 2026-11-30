@@ -31,7 +31,6 @@ Kontaktivormi vastuste salvestamiseks on Pythonil ehitatud backend, millega suht
 | UX elementide valimine, dokumentatsioon, GitHubi repo | Karlis Suvi |
 | Pythoni backend | Joosep Priske, Marten Leosk |
 
-Backendiga tegelevad peamiselt Joosep ja Marten, sest nad soovivad siduda aine Programmeerimine ja aine Sissejuhatus erialasse projektid omavahel kokku.
 
 ## Failide struktuur
 

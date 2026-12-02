@@ -54,7 +54,7 @@ public_html/
     ├── contact.py      kontaktivormi saatmise töötlemine
     ├── submissions.py  saadetud vastuste väljastamine 
     └── status.py       näitab, kas backend töötab
-data/                   SQLite andmebaas
+data/                   SQLite andmebaasi põhi
 add_user.py             uue kasutaja lisamine andmebaasi
 requirements.txt        Pythoni sõltuvused
 ```
@@ -62,7 +62,7 @@ requirements.txt        Pythoni sõltuvused
 ## Saadetud vastuste vaatamine
 Veebilehe graafiline pool ei kuva kontaktivormi saadetud vastuseid. Neid on võimalik vaadata JSON kujul otse läbi API.
 
-Esiteks tuleb lisada andmebaasi uus kasutaja `python3 add_user.py` (see käsk käivitada virtuaalkeskkonnas). Seejärel tuleb mõne REST API kliendiga (näiteks Postman) teha GET päring lehele `/cgi-bin/submissions.py` ning eelnevalt tehtud kasutaja andmed saata kaasa *Basic Auth* meetodil.
+Esiteks tuleb lisada andmebaasi uus kasutaja `python3 add_user.py` (see käsk käivitada virtuaalkeskkonnas). Seejärel tuleb mõne REST API kliendiga (näiteks Postman) teha GET päring lehele `https://first.cs.ut.ee/~karlissuvi/cgi-bin/submissions.py` ning eelnevalt tehtud kasutaja andmed saata kaasa *Basic Auth* meetodil.
 
 ## Ülesseadmine
 Veebirakenduse kasutamiseks on vaja kopeerida tühi andmebaas õigesse kohta, kust skriptid neile ligi saavad. Seda saab teha käsuga (repositooriumi juurkaustast):

@@ -56,7 +56,7 @@ else:
     if errors:
         bad_request(json.dumps({"errors": errors}))
 
-    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "data.db")
+    db_path = os.path.join(os.sep, "var", "lib", "web_data", "karlissuvi", "data.db")
     con = sqlite3.connect(db_path)
     cur = con.cursor()
 

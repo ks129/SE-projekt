@@ -1,8 +1,19 @@
 #!/home/karlissuvi/.venv/bin/python3
+"""
+Kontaktivormi backend: status.py
+Tegijad: Marten Leosk, Joosep Priske, Karlis Suvi
+
+Mida see teeb:
+Ütleb, kas backend töötab.
+
+Käivitamisjuhend:
+1. Ava brauseris https://first.cs.ut.ee/~karlissuvi/cgi-bin/status.py
+2. Kui näed teksti "Backend is running!", on kõik korras.
+"""
 
 import os         
 
-method = os.environ.get("REQUEST_METHOD", "")
+method = os.environ.get("REQUEST_METHOD", "") # REQUEST_METHOD ütleb, kas tegu GET või POST või muu päringuga
 
 if method != "GET":
     print("Status: 405 Method Not Allowed")

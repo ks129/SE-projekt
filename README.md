@@ -59,13 +59,77 @@ add_user.py             uue kasutaja lisamine andmebaasi
 requirements.txt        Pythoni sõltuvused
 ```
 
-## Saadetud vastuste vaatamine
-Veebilehe graafiline pool ei kuva kontaktivormi saadetud vastuseid. Neid on võimalik vaadata JSON kujul otse läbi API.
+## Käivitamisjuhend
 
-Esiteks tuleb lisada andmebaasi uus kasutaja `python3 add_user.py` (see käsk käivitada virtuaalkeskkonnas). Seejärel tuleb mõne REST API kliendiga (näiteks Postman) teha GET päring lehele `https://first.cs.ut.ee/~karlissuvi/cgi-bin/submissions.py` ning eelnevalt tehtud kasutaja andmed saata kaasa *Basic Auth* meetodil.
+Backend on tehtud Pythoni CGI-skriptidena ja töötab ülikooli serveris `first.cs.ut.ee` (Apache). Skriptid käivitab veebiserver ise iga päringu peale, eraldi serverit käima panna ei ole vaja.
 
-## Ülesseadmine
-Veebirakenduse kasutamiseks on vaja kopeerida tühi andmebaas õigesse kohta, kust skriptid neile ligi saavad. Seda saab teha käsuga (repositooriumi juurkaustast):
+### Nõuded
+
+- Python 3.9 või uuem (kasutatakse meetodit `str.removeprefix`)
+- Pythoni teek `argon2-cffi` (vt `requirements.txt`)
+- Veebiserver, mis lubab kaustas `public_html/cgi-bin` CGI-skripte käivitada ja loeb `.htaccess` faile
+
+### 1. Kood serverisse
+
+Ühendu serveriga ja klooni repositoorium:
 ```
-cp data/data.db /var/lib/web_data/karlissuvi/data.db
+ssh karlissuvi@first.cs.ut.ee
+git clone https://github.com/ks129/SE-projekt.git
 ```
+Kopeeri veebilehe failid avalikku kausta:
+```
+cp -r SE-projekt/public_html/. ~/public_html/
+```
+
+### 2. Pythoni virtuaalkeskkond ja teegid
+
+```
+python3 -m venv ~/.venv
+~/.venv/bin/pip install -r SE-projekt/requirements.txt
+```
+Skriptide esimene rida (`#!/home/karlissuvi/.venv/bin/python3`) ütleb serverile, millise Pythoniga skripti käivitada. Kui virtuaalkeskkond on mujal või kasutajanimi on teine, tuleb see rida kõigis `cgi-bin` failides ära muuta.
+
+### 3. Skriptid käivitatavaks
+
+```
+chmod 755 ~/public_html/cgi-bin/*.py
+```
+
+### 4. Andmebaas
+
+Kopeeri tühi andmebaas (tabelid `submissions` ja `users`) kohta, kust skriptid seda loevad:
+```
+cp SE-projekt/data/data.db /var/lib/web_data/karlissuvi/data.db
+```
+Andmebaasi asukoht on kirjas iga skripti alguses muutujas `DB_PATH`. Teise kasutaja puhul tuleb ka see ära muuta.
+
+### 5. Kontrolli, et backend töötab
+
+Ava brauseris <https://first.cs.ut.ee/~karlissuvi/cgi-bin/status.py>. Kui näed teksti „Backend is running!“, on kõik korras.
+
+### 6. Kontaktivormi saatmine
+
+Ava <https://first.cs.ut.ee/~karlissuvi/hea-ux.html>, täida vorm ja vajuta „Saada“. Sama saab teha ka käsurealt:
+```
+curl -i -X POST -H "Content-Type: application/json" \
+  -d '{"name":"Mari","email":"mari@ut.ee","message":"Tere"}' \
+  https://first.cs.ut.ee/~karlissuvi/cgi-bin/contact.py
+```
+Õnnestumisel tuleb vastuseks `201 Created` ja sõnumi number. Vigaste andmete korral tuleb `400 Bad Request` ja iga vigase välja kohta veateade.
+
+### 7. Saadetud vastuste vaatamine
+
+Veebilehe graafiline pool saadetud vastuseid ei kuva. Neid saab vaadata JSON-kujul, kui oled sisse loginud.
+
+Lisa esmalt serveris uus kasutaja (skript küsib kasutajanime ja parooli):
+```
+cd SE-projekt
+~/.venv/bin/python3 add_user.py
+```
+Seejärel küsi vastuseid *Basic Auth* meetodil, kas `curl`-iga (parool küsitakse eraldi) või mõne REST API kliendiga, näiteks Postmaniga:
+```
+curl -u kasutajanimi https://first.cs.ut.ee/~karlissuvi/cgi-bin/submissions.py
+```
+Õige parooli korral tuleb vastuseks `{"count": ..., "submissions": [...]}`, vale parooli korral `401 Unauthorized`.
+
+`cgi-bin` kaustas olev `.htaccess` fail (`CGIPassAuth On`) on vajalik, sest muidu ei anna Apache päist `Authorization` skriptile edasi ja sisselogimine ei õnnestu.
